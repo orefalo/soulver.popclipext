@@ -8,7 +8,7 @@
     "format": "biome format --write",
     "build": "esbuild src/Config.ts --bundle --platform=node --packages=external --target=node10.4 --outfile=src/Config.js",
     "bundle": "pnpm build && ./bundle.sh",
-    "install_ext": "pnpm bundle && open Soulver.popclipext"
+    "install_bundle": "pnpm bundle && open Soulver.popclipext"
   },
   "dependencies": {},
   "devDependencies": {
