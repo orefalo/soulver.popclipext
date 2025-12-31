@@ -1,6 +1,6 @@
 // #popclip
 // name: Soulver
-// icon: file:soulver.svg
+// icon: preserve-color file:soulver.svg
 // after: show-result
 // identifier: orefalo.popclip.extension.soulver
 // description: Send the selected text to OpenAI's Chat API.

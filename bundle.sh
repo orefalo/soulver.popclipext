@@ -40,5 +40,5 @@ copy_slash_header() {
 rm -rf Soulver.popclipext
 mkdir Soulver.popclipext
 cp src/Config.js Soulver.popclipext/
-cp src/soulver.svg Soulver.popclipext/
+cp src/*.svg Soulver.popclipext/
 copy_slash_header src/Config.ts Soulver.popclipext/Config.js
