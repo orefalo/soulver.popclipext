@@ -9,9 +9,12 @@
 // entitlements: [dynamic]
 
 import { parseMoney, parseUnit } from "./parsers.ts";
+import { spawnSync } from "node:child_process";
 
-// this is only run once, at load time
-const theNumber = String(Math.floor(Math.random() * 100));
+const install_path = "/Applications/Soulver 3.app";
+const soulverCli = `${install_path}/Contents/MacOS/CLI/soulver`;
+
+// This is only run once, at load time
 
 export const options = [
   {
@@ -31,11 +34,7 @@ export const options = [
 
 export type ExtensionOptions = InferOptions<typeof options>;
 
-const dynActions: PopulationFunction<ExtensionOptions> = (
-  input,
-  options,
-  context,
-) => {
+const dynActions: PopulationFunction<ExtensionOptions> = (input) => {
   const result = new Array<Action>();
 
   const curMatch = parseMoney(input.text);
@@ -55,57 +54,25 @@ const dynActions: PopulationFunction<ExtensionOptions> = (
 
     if (unitMatch) {
       const r = unitMatch.value + " " + unitMatch.unit;
-      result.push({
-        icon: "",
-        title: "unit:" + r,
-        after: "copy-result",
-        code: (input) => {
-          return r;
-        },
-      });
+
+      const rr = spawnSync(soulverCli, ["arg1"], { encoding: "utf-8" });
+
+      if (rr.status === 0) {
+        const soulverResult = rr.stdout.trim();
+
+        result.push({
+          icon: "",
+          // title: "unit:" + r,
+          title: soulverResult,
+          after: "copy-result",
+          code: (input) => {
+            return r;
+          },
+        });
+      }
     }
   }
   return result;
-
-  // return [
-  //   // {
-  //   //   icon: "",
-  //   //   //@ts-ignore
-  //   //   title: `r1=${input.regexResult[1]} r2=${input.regexResult[2]}`,
-  //   //   regex: currencyRegEx,
-  //   //   after: "show-result",
-  //   //   code: (input, options, context) => {
-  //   //     return "non736414o";
-  //   //   },
-  //   //   // code: (input, options, context) => {
-  //   //   //   if (input.regexResult && input.regexResult.length >= 1) {
-  //   //   //     const r0 = input.regexResult[0];
-  //   //   //     const r1 = input.regexResult[1];
-  //   //   //     const r2 = input.regexResult[2];
-  //   //   //     popclip.showText(`r0=${r0} r1=${r1} r2=${r2}`);
-  //   //   //   }
-  //   //   // },
-  //   // },
-  //   {
-  //     icon: "",
-  //     //@ts-ignore
-  //     title: "currency",
-  //     regex: currencyRegEx,
-  //     after: "show-result",
-  //     code: (input, options, context) => {
-  //       return "nnooo";
-  //     },
-  //   },
-  //   {
-  //     icon: "",
-  //     title: "unit",
-  //     regex: unitRegEx,
-  //     after: "show-result",
-  //     code: (input, options, context) => {
-  //       return "poekpwok";
-  //     },
-  //   },
-  // ];
 };
 
 const extension: Extension<ExtensionOptions> = {
